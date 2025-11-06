@@ -8,4 +8,8 @@
     <string name="notification_title">Hey ho!</string>
     <string name="notification_text">It\'s time for smiling and little meditation</string>
     <string name="toast_awesome">Your are awesome</string>
+    <string name="reminder_type_label">Reminder type</string>
+    <string name="reminder_type_daily">Daily</string>
+    <string name="reminder_type_once">One shot</string>
+    <string name="reminder_time_label">Time</string>
 </resources>

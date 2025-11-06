@@ -1,0 +1,1 @@
+Миграция с AlarmManager/BroadcastReceiver на WorkManager для напоминаний. Поддержка фона, Doze, RESTORE через BOOT_COMPLETE, ежедневные и одноразовые напоминания, отказ от WAKE_LOCK, сняты лишние разрешения. Уведомления через NotificationHelper, логгирование Timber. UI/репозиторий не тронут.
