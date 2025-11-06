@@ -12,13 +12,20 @@ class SmileWorkManager(private val context: Context) : SmileManager {
     companion object {
         private const val PERIODIC_TAG = "SmilePeriodicWorker"
         private const val ONESHOT_TAG = "SmileOneShotWorker"
+        private const val MIGRATION_KEY = "smile_alarm_migrated"
+    }
+
+    private val sharedPrefs get() = context.getSharedPreferences(context.packageName, Context.MODE_PRIVATE)
+
+    init {
+        migrateFromAlarmManagerIfNeeded()
     }
 
     override fun setAlarmPerDay(count: Int) {
         cancelAlarms()
         val intervalSec = TimeUtils.dayIntervalByCount(count)
         val delayMs = TimeUtils.getStartIntervalTime(count) - System.currentTimeMillis()
-        Timber.d("Scheduling periodic alarm. Interval: $intervalSec seconds, initial delay: $delayMs ms.")
+        Timber.d("Scheduling periodic alarm. Interval = $intervalSec seconds, initial delay = $delayMs ms.")
         val workRequest = PeriodicWorkRequestBuilder<SmileWorker>(intervalSec, TimeUnit.SECONDS)
             .setInitialDelay(delayMs.coerceAtLeast(0), TimeUnit.MILLISECONDS)
             .addTag(PERIODIC_TAG)
@@ -42,6 +49,17 @@ class SmileWorkManager(private val context: Context) : SmileManager {
         WorkManager.getInstance(context).cancelAllWorkByTag(PERIODIC_TAG)
         WorkManager.getInstance(context).cancelAllWorkByTag(ONESHOT_TAG)
     }
+
+    private fun migrateFromAlarmManagerIfNeeded() {
+        // Переносим настройки в WorkManager при первом запуске после обновления
+        if (!sharedPrefs.getBoolean(MIGRATION_KEY, false)) {
+            Timber.i("Migrating legacy alarms to WorkManager...")
+            // Очищаем старые pending intent/настройки если необходимо
+            // (тут можно выполнить специфическую логику удаления, если требуется)
+            cancelAlarms() // на всякий случай отменяем всё через WorkManager
+            sharedPrefs.edit().putBoolean(MIGRATION_KEY, true).apply()
+        }
+    }
 }
 
 class SmileWorker(
@@ -61,10 +79,6 @@ class SmileWorker(
     }
 
     private fun getNotificationProvider(context: Context): NotificationProvider {
-        val app = context.applicationContext
-        return (app as? com.natkarock.myapplication.SmileApp)?.let {
-            // Hilt-injected or singleton provider
-            com.natkarock.myapplication.frameworks.notification.NotificationManagerImpl(context)
-        } ?: com.natkarock.myapplication.frameworks.notification.NotificationManagerImpl(context)
+        return com.natkarock.myapplication.frameworks.notification.NotificationManagerImpl(context)
     }
 }

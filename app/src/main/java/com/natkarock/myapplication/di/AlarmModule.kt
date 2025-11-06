@@ -15,7 +15,6 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 class AlarmModule {
-
     @Provides
     @Singleton
     fun notificationManager(@ApplicationContext context: Context): NotificationProvider = NotificationManagerImpl(context)

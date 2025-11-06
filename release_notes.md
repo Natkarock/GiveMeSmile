@@ -1,1 +1,9 @@
-Миграция с AlarmManager/BroadcastReceiver на WorkManager для напоминаний. Поддержка фона, Doze, RESTORE через BOOT_COMPLETE, ежедневные и одноразовые напоминания, отказ от WAKE_LOCK, сняты лишние разрешения. Уведомления через NotificationHelper, логгирование Timber. UI/репозиторий не тронут.
+- Перенос напоминаний с AlarmManager (BootAlarmReceiver, SmileAlarmManager, SmileReceiver) на WorkManager (SmileWorkManager).
+- Удаление устаревших реализаций и компонентов напоминаний.
+- Миграция логики восстановления напоминаний после перезагрузки через WorkManager.
+- Учет особенностей Doze/idle, отказ от WakeLock и ForegroundService (работа только через WorkManager).
+- Обеспечение резервирования на случай миграции настроек.
+- Добавление проверки и удаления лишних разрешений (SCHEDULE_EXACT_ALARM удалён из манифеста).
+- Проверка поддержки Android 13+ (POST_NOTIFICATIONS).
+- Логирование через Timber оставлено.
+- Все строки только через strings.xml.

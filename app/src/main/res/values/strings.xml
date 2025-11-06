@@ -3,13 +3,14 @@
     <string name="actionbar_title">Give me a smile</string>
     <string name="fragment_counter_increment">Increment</string>
     <string name="fragment_counter_decrement">Decrement</string>
-    <string name="fragment_countersmile_per_day">Choose count of smile per day. We\'ll help you with this stuff.</string>
-    <string name="fragment_counter_approve_btn">Let\'s smile!</string>
+    <string name="fragment_countersmile_per_day">Choose count of smile per day. We&#39;ll help you with this stuff.</string>
+    <string name="fragment_counter_approve_btn">Let&#39;s smile!</string>
     <string name="notification_title">Hey ho!</string>
-    <string name="notification_text">It\'s time for smiling and little meditation</string>
+    <string name="notification_text">It&#39;s time for smiling and little meditation</string>
     <string name="toast_awesome">Your are awesome</string>
     <string name="reminder_type_label">Reminder type</string>
     <string name="reminder_type_daily">Daily</string>
     <string name="reminder_type_once">One shot</string>
     <string name="reminder_time_label">Time</string>
+    <string name="smile_alarm_migrating">Migrating old alarms...</string>
 </resources>
