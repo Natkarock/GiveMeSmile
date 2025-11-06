@@ -19,17 +19,23 @@ class MainActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         initActionBar()
-        observeScreenState()
+        // Intent routing по deepLink
+        val needsCamera = intent.getBooleanExtra("show_camera", false)
+        if (needsCamera) {
+            initFirstFragment(R.id.fragment_container, CameraFragment.create())
+        } else {
+            observeScreenState()
+        }
     }
 
-    private fun initActionBar(){
+    private fun initActionBar() {
         supportActionBar?.title = ""
         supportActionBar?.elevation = 0f
     }
 
-    private fun observeScreenState(){
-        viewmodel.screenState.observe(this){ state ->
-            when(state){
+    private fun observeScreenState() {
+        viewmodel.screenState.observe(this) { state ->
+            when (state) {
                 MainScreenState.TO_COUNTER -> initFirstFragment(R.id.fragment_container, CounterFragment.create())
                 MainScreenState.TO_CAMERA -> initFirstFragment(R.id.fragment_container, CameraFragment.create())
             }

@@ -8,4 +8,5 @@
     <string name="notification_title">Hey ho!</string>
     <string name="notification_text">It\'s time for smiling and little meditation</string>
     <string name="toast_awesome">Your are awesome</string>
+    <string name="notification_permission_needed">Please grant notifications permission for reminders</string>
 </resources>
