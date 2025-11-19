@@ -8,7 +8,7 @@ import com.natkarock.myapplication.utils.TimeUtils
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
-class SmileAlarmManager @Inject constructor(
+open class SmileAlarmManager @Inject constructor(
     private val context: Context,
     private val alarmManager: AlarmManager
 ) : SmileManager {
@@ -23,7 +23,6 @@ class SmileAlarmManager @Inject constructor(
         alarmManager.cancel(pending)
     }
 
-
     private fun setRepeatingAlarm(count: Int) {
         val interval = TimeUtils.dayIntervalByCount(count)
         val startTimeInMillis = TimeUtils.getStartIntervalTime(count)
@@ -37,12 +36,10 @@ class SmileAlarmManager @Inject constructor(
         )
     }
 
-
-    private fun getPending(): PendingIntent {
+    protected open fun getPending(): PendingIntent {
         val intent = Intent(context, SmileReceiver::class.java)
         intent.action = "com.natkarock.myapplication.ActionSetter"
         return PendingIntent.getBroadcast(context, ALARM_PENDING_REQUEST_ID, intent, 0)
-
     }
 
     companion object {
